@@ -12,7 +12,9 @@ using System.Text.RegularExpressions;
 using System.Text;
 using System;
 
-class Result
+namespace PalindromeIndex;
+
+public class Result
 {
 
     /*
@@ -61,7 +63,7 @@ class Result
 
 }
 
-class Solution
+public class Solution
 {
     public static void Main(string[] args)
     {
