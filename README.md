@@ -8,11 +8,11 @@ Each file in [`submissions/`](submissions/) is one submission. The file name is 
 
 | Language | Files |
 | --- | ---: |
-| C# | 122 |
+| C# | 125 |
 | JavaScript | 26 |
 | Java | 3 |
 | Text | 7 |
-| **Total** | **158** |
+| **Total** | **161** |
 
 Text files are answers from multiple-choice questions.
 
