@@ -1,31 +1,43 @@
 # Contributing a submission
 
-Buildable challenges live in `Submissions/` and compile into `Submissions.dll`. Each challenge has its own folder, namespace, and filename, and those three names match. `Result` and `Solution` are public. Filenames do not contain spaces: `Palindrome Index.cs` is `PalindromeIndex.cs`.
+Buildable challenges live in `Submissions/<Name>/` and compile as their own executable. The folder, the namespace, and the filename match. `Result` and `Solution` are public. Filenames do not contain spaces: `Palindrome Index` is `PalindromeIndex`.
 
 ```
 Submissions/Anagram/Anagram.cs          namespace Anagram
-Submissions.Console/Anagram/Anagram.csproj
-Submissions.Tests/AnagramTest.cs
-Submissions/testdata/Anagram.case0.input.txt
-Submissions/testdata/Anagram.case0.expected.txt
+Submissions/Anagram/Anagram.csproj
+Submissions.Tests/AnagramTest/AnagramTest.cs
+Submissions.Tests/testdata/Anagram.case0.input.txt
+Submissions.Tests/testdata/Anagram.case0.expected.txt
 ```
 
-`Solution` has `public static void Main(string[] args)`. The tests call that method. A separate console project compiles the same file into an executable so you can run the program on its own.
+`Solution` has `public static void Main(string[] args)`. The tests call `Anagram.Solution.Main`. The project beside the source compiles that file. `Submissions/` also holds loose extracted files that are not part of a project.
 
 ## Add a challenge
 
 1. Create `Submissions/<Name>/<Name>.cs`. Wrap the HackerRank classes in `namespace <Name>;` and mark `class Result` and `class Solution` public.
-2. Add a compile item to `Submissions/Submissions.csproj`:
+2. Add `Submissions/<Name>/<Name>.csproj` beside that source. Copy `Submissions/Anagram/Anagram.csproj` and set the name:
 
    ```xml
-   <Compile Include="<Name>\<Name>.cs" />
+   <OutputType>Exe</OutputType>
+   <TargetFramework>net10.0</TargetFramework>
+   <ImplicitUsings>disable</ImplicitUsings>
+   <Nullable>disable</Nullable>
+   <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+   <AssemblyName>Name</AssemblyName>
+   <StartupObject>Name.Solution</StartupObject>
+   <Compile Include="Name.cs" />
    ```
 
-   Leave `EnableDefaultCompileItems` off. The `Submissions/` folder also holds extracted files that are not part of the library.
-3. Copy `Submissions.Console/Anagram/Anagram.csproj` to `Submissions.Console/<Name>/<Name>.csproj`. Set `AssemblyName`, `StartupObject`, and the `Compile` include. From that folder the source path is `../../Submissions/<Name>/<Name>.cs`.
-4. Add `<Name>.csproj` to `Submissions.sln`.
-5. Add `Submissions.Tests/<Name>Test.cs` by copying `AnagramTest.cs` and changing the namespace, the challenge name, and `Solution.Main`.
-6. Add fixtures under `Submissions/testdata/`. The names are the filename stem plus a case number. The case number is not part of the namespace:
+3. Add `Submissions/<Name>/<Name>.csproj` to `Submissions.sln`.
+4. In `Submissions.Tests/Submissions.Tests.csproj`, add a project reference and a compile item. `EnableDefaultCompileItems` is off, so the test file is not picked up on its own.
+
+   ```xml
+   <ProjectReference Include="..\Submissions\<Name>\<Name>.csproj" />
+   <Compile Include="<Name>Test\<Name>Test.cs" />
+   ```
+
+5. Add `Submissions.Tests/<Name>Test/<Name>Test.cs` by copying `AnagramTest/AnagramTest.cs` and changing the challenge name and `Solution.Main`.
+6. Add fixtures under `Submissions.Tests/testdata/`. The names are the filename stem plus a case number. The case number is not part of the namespace:
 
    ```
    <Name>.case0.input.txt

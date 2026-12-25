@@ -17,7 +17,7 @@ public sealed class SubmissionRunCollection
     public const string Name = "Submission runs";
 }
 
-public static class SubmissionCases
+public static class SubmissionTestDataRunner
 {
     static readonly Regex InputName = new(
         @"^(?<challenge>.+)\.case(?<number>[0-9]+)\.input\.txt$",
@@ -27,13 +27,13 @@ public static class SubmissionCases
 
     static readonly Lazy<string> RunDirectory = new(CreateRunDirectory);
 
-    public static IEnumerable<object[]> For(string challenge)
+    public static IEnumerable<object[]> GetTestCases(string challenge)
     {
         foreach (var number in CaseNumbers(challenge))
             yield return new object[] { number };
     }
 
-    public static void Run(Action<string[]> main, string challenge, int caseNumber)
+    public static void ExecuteTestCase(Action<string[]> main, string challenge, int caseNumber)
     {
         var stem = $"{challenge}.case{caseNumber}";
         var source = Path.Combine(RepoRoot, "Submissions", challenge, challenge + ".cs");
@@ -147,7 +147,7 @@ public static class SubmissionCases
 
     static string RepoRoot => LazyRoot.Value;
 
-    static string TestDataDirectory => Path.Combine(RepoRoot, "Submissions", "testdata");
+    static string TestDataDirectory => Path.Combine(RepoRoot, "Submissions.Tests", "testdata");
 
     static readonly Lazy<string> LazyRoot = new(FindRepoRoot);
 
@@ -156,8 +156,8 @@ public static class SubmissionCases
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
-            var testdata = Path.Combine(dir.FullName, "Submissions", "testdata");
-            var project = Path.Combine(dir.FullName, "Submissions", "Submissions.csproj");
+            var testdata = Path.Combine(dir.FullName, "Submissions.Tests", "testdata");
+            var project = Path.Combine(dir.FullName, "Submissions.Tests", "Submissions.Tests.csproj");
             if (Directory.Exists(testdata) && File.Exists(project))
                 return dir.FullName;
 

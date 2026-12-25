@@ -11,7 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\..\Submissions\RansomNote\RansomNote.cs" />
+    <Compile Include="RansomNote.cs" />
   </ItemGroup>
 
 </Project>

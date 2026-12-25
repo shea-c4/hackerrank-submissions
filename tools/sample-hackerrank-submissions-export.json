@@ -1,0 +1,33 @@
+{
+  "name": "Sample Export",
+  "submissions": [
+    {
+      "contest": "Sample Contest",
+      "challenge": "Sample Challenge A",
+      "code": "public class Solution {\n    public static void Main() {\n        Console.WriteLine(\"A\");\n    }\n}",
+      "language": "csharp",
+      "score": 1.0
+    },
+    {
+      "contest": "Sample Contest",
+      "challenge": "Sample Challenge A",
+      "code": "public class Solution {\n    public static void Main() {\n        Console.WriteLine(\"A-1\");\n    }\n}",
+      "language": "csharp",
+      "score": 1.0
+    },
+    {
+      "contest": "Sample Contest",
+      "challenge": "Sample Challenge B",
+      "code": "public class Solution {\n    public static void Main() {\n        Console.WriteLine(\"B\");\n    }\n}",
+      "language": "csharp",
+      "score": 0.65
+    },
+    {
+      "contest": "Sample Contest",
+      "challenge": "Sample Challenge C",
+      "code": "public class Solution {\n    public static void Main() {\n        Console.WriteLine(\"C\");\n    }\n}",
+      "language": "csharp",
+      "score": 1.0
+    }
+  ]
+}

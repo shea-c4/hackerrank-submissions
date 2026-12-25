@@ -2,11 +2,13 @@
 
 Personal [HackerRank](https://www.hackerrank.com) solutions, extracted from an account data export.
 
-Each file in [`Submissions/`](Submissions/) is one submission. The file name is the challenge name. When more than one submission shares a name, later files get a numeric suffix such as `- 1`.
+Most files in [`Submissions/`](Submissions/) are one loose submission. The file name is the challenge name. When another loose submission shares that name, the later file gets a numeric suffix such as `- 1`.
+
+A buildable C# challenge is a folder, `Submissions/<Name>/`, with `<Name>.cs` and an executable `<Name>.csproj`. A later different C# attempt of that challenge is `<Name>_1`.
 
 ## Prerequisites
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The library, console executables, and tests target `net10.0`.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The console projects and tests target `net10.0`.
 
 From any directory, in Command Prompt or PowerShell:
 
@@ -24,23 +26,23 @@ From the repository root, in Command Prompt or PowerShell:
 
 ```
 dotnet build Submissions.sln
-dotnet build Submissions.Console\Anagram
+dotnet build Submissions\Anagram
 ```
 
-The first command builds the library, the console executables, and the test assembly. The second builds only the Anagram console. `PalindromeIndex` and `RansomNote` use the same command with their own folder name.
+The first command builds every console project in the solution and the test assembly. The second builds only the Anagram console. `PalindromeIndex` and `RansomNote` use the same command with their own folder name.
 
 Anagram reads standard input and writes answers to `OUTPUT_PATH`. From the repository root in Command Prompt:
 
 ```cmd
 set OUTPUT_PATH=anagram.out.txt
-dotnet run --project Submissions.Console\Anagram < Submissions\testdata\Anagram.case0.input.txt
+dotnet run --project Submissions\Anagram < Submissions.Tests\testdata\Anagram.case0.input.txt
 ```
 
 From the repository root in PowerShell:
 
 ```powershell
 $env:OUTPUT_PATH = "anagram.out.txt"
-Get-Content Submissions\testdata\Anagram.case0.input.txt | dotnet run --project Submissions.Console\Anagram
+Get-Content Submissions.Tests\testdata\Anagram.case0.input.txt | dotnet run --project Submissions\Anagram
 ```
 
 `PalindromeIndex` uses `OUTPUT_PATH` the same way. `RansomNote` writes `Yes` or `No` to the console. See the Main method of a submission to determine whether or not that submission requires specifying an OUTPUT_PATH environment variable.
@@ -57,7 +59,9 @@ dotnet test Submissions.sln --filter "FullyQualifiedName~Anagram|FullyQualifiedN
 
 The first command runs every case. The second runs the Anagram cases. The third runs the Anagram and Ransom Note cases. `PalindromeIndex` works in the same filters.
 
-`dotnet test` builds the library and the tests, then runs the cases. Each test run writes `testruns/yyyyMMddHHmmss.fff/` with the fixtures it ran and a `.actual.txt` for each case.
+Input and expected files live in `Submissions.Tests/testdata`. .NET has no required folder name for these pairs. `testdata` is the usual name. Each case is two files, `<Challenge>.caseN.input.txt` and `<Challenge>.caseN.expected.txt`. `SubmissionTestDataRunner.GetTestCases` picks up every pair, and `ExecuteTestCase` runs that challenge's `Solution.Main` against one pair.
+
+`dotnet test` builds the referenced console projects and the tests, then runs the cases. Each test run writes `testruns/yyyyMMddHHmmss.fff/` with the fixtures it ran and a `.actual.txt` for each case.
 
 ## Contents
 
@@ -73,7 +77,7 @@ Text files are answers from multiple-choice questions.
 
 ## Source
 
-Extracted with [hackerrank-solutions-extractor](https://github.com/shea-c4/hackerrank-solutions-extractor).
+Loose files were extracted with [hackerrank-solutions-extractor](https://github.com/shea-c4/hackerrank-solutions-extractor). New C# attempts are extracted with [SubmissionsExtractorConsole](tools/SubmissionsExtractorConsole/README.md).
 
 ## License
 

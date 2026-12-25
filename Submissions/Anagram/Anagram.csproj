@@ -6,12 +6,12 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>PalindromeIndex</AssemblyName>
-    <StartupObject>PalindromeIndex.Solution</StartupObject>
+    <AssemblyName>Anagram</AssemblyName>
+    <StartupObject>Anagram.Solution</StartupObject>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\..\Submissions\PalindromeIndex\PalindromeIndex.cs" />
+    <Compile Include="Anagram.cs" />
   </ItemGroup>
 
 </Project>

@@ -1,21 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>Submissions.Tests</AssemblyName>
   </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
   </ItemGroup>
-
   <ItemGroup>
-    <ProjectReference Include="..\Submissions\Submissions.csproj" />
+    <Compile Include="AnagramTest\AnagramTest.cs" />
+    <Compile Include="PalindromeIndexTest\PalindromeIndexTest.cs" />
+    <Compile Include="RansomNoteTest\RansomNoteTest.cs" />
+    <Compile Include="SubmissionTestDataRunner.cs" />
   </ItemGroup>
-
+  <ItemGroup>
+    <ProjectReference Include="..\Submissions\Anagram\Anagram.csproj" />
+    <ProjectReference Include="..\Submissions\PalindromeIndex\PalindromeIndex.csproj" />
+    <ProjectReference Include="..\Submissions\RansomNote\RansomNote.csproj" />
+  </ItemGroup>
 </Project>
