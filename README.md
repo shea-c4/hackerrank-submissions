@@ -1,6 +1,6 @@
 # HackerRank submissions
 
-Personal [HackerRank](https://www.hackerrank.com) solutions, extracted from an account data export.
+Personal [HackerRank](https://www.hackerrank.com) solutions. Initially these were extracted with [hackerrank-solutions-extractor](https://github.com/shea-c4/hackerrank-solutions-extractor) from an account data export. This tool has been ported to C# as [SubmissionsExtractorConsole](tools/SubmissionsExtractorConsole/README.md) in the tools directory.
 
 Most files in [`Submissions/`](Submissions/) are one loose submission. The file name is the challenge name. When another loose submission shares that name, the later file gets a numeric suffix such as `- 1`.
 
