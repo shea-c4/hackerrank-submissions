@@ -7,4 +7,7 @@
     <AssemblyName>SubmissionsExtractorConsole</AssemblyName>
     <RootNamespace>SubmissionsExtractorConsole</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.0" />
+  </ItemGroup>
 </Project>

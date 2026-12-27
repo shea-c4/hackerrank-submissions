@@ -1,3 +1,4 @@
+using System.CommandLine;
 using System.Text.Json;
 
 namespace SubmissionsExtractorConsole;
@@ -6,19 +7,60 @@ class Program
 {
     static async Task<int> Main(string[] args)
     {
-        if (!TryParse(args, out var sourcePath, out var includeAll, out var whatIf, out var submissionsArg))
+        var exportArgument = new Argument<string>("export")
         {
-            PrintUsage();
-            return 1;
-        }
+            Description = "Path to the HackerRank export file (JSON or gzipped JSON).",
+            Arity = ArgumentArity.ExactlyOne
+        };
 
+        var allOption = new Option<bool>("--all")
+        {
+            Description = "Include submissions with a score below 1.0."
+        };
+
+        var whatIfOption = new Option<bool>("--whatif")
+        {
+            Description = "Show what would be written without creating files."
+        };
+
+        var submissionsDirOption = new Option<string>("--submissions-dir")
+        {
+            Description = "Override the default Submissions directory."
+        };
+
+        var rootCommand = new RootCommand("Extracts HackerRank submissions into a local repository structure.");
+        rootCommand.Add(exportArgument);
+        rootCommand.Add(allOption);
+        rootCommand.Add(whatIfOption);
+        rootCommand.Add(submissionsDirOption);
+
+        rootCommand.SetAction((parseResult, cancellationToken) =>
+        {
+            return RunAsync(
+                parseResult.GetRequiredValue(exportArgument),
+                parseResult.GetValue(allOption),
+                parseResult.GetValue(whatIfOption),
+                parseResult.GetValue(submissionsDirOption),
+                cancellationToken);
+        });
+
+        return await rootCommand.Parse(args).InvokeAsync();
+    }
+
+    static async Task<int> RunAsync(
+        string export,
+        bool all,
+        bool whatIf,
+        string? submissionsDir,
+        CancellationToken cancellationToken)
+    {
         var repoRoot = FindRepoRoot(Environment.CurrentDirectory);
         var defaultSubmissions = repoRoot == null
             ? Path.GetFullPath("Submissions")
             : Path.GetFullPath(Path.Combine(repoRoot, "Submissions"));
-        var submissionsPath = string.IsNullOrWhiteSpace(submissionsArg)
+        var submissionsPath = string.IsNullOrWhiteSpace(submissionsDir)
             ? TrimTrailingSeparator(defaultSubmissions)
-            : TrimTrailingSeparator(Path.GetFullPath(submissionsArg));
+            : TrimTrailingSeparator(Path.GetFullPath(submissionsDir));
         var testRoot = submissionsPath + ".Tests";
         var repoSubmissions = repoRoot == null
             ? null
@@ -30,8 +72,8 @@ class Program
         IReadOnlyList<Submission> submissions;
         try
         {
-            var source = new ExportSubmissionSource(sourcePath!);
-            submissions = await source.GetSubmissionsAsync();
+            var source = new ExportSubmissionSource(export);
+            submissions = await source.GetSubmissionsAsync(cancellationToken);
             Console.WriteLine($"Processing {submissions.Count} submissions from {source.DisplayName}");
         }
         catch (Exception ex) when (ex is FileNotFoundException or IOException or JsonException or InvalidDataException or UnauthorizedAccessException)
@@ -48,7 +90,7 @@ class Program
 
         foreach (var submission in submissions)
         {
-            if (!includeAll && submission.Score < 1.0)
+            if (!all && submission.Score < 1.0)
             {
                 excluded++;
                 continue;
@@ -105,54 +147,6 @@ class Program
             tests++;
     }
 
-    static bool TryParse(string[] args, out string? sourcePath, out bool includeAll, out bool whatIf, out string? submissionsArg)
-    {
-        sourcePath = null;
-        includeAll = false;
-        whatIf = false;
-        submissionsArg = null;
-
-        for (var i = 0; i < args.Length; i++)
-        {
-            var arg = args[i];
-            if (arg == "--all")
-            {
-                includeAll = true;
-            }
-            else if (arg == "--whatif")
-            {
-                whatIf = true;
-            }
-            else if (arg == "--submissions-dir")
-            {
-                if (i + 1 >= args.Length)
-                    return false;
-                submissionsArg = args[++i];
-            }
-            else if (arg.StartsWith("-", StringComparison.Ordinal))
-            {
-                return false;
-            }
-            else if (sourcePath == null)
-            {
-                sourcePath = arg;
-            }
-            else
-            {
-                return false;
-            }
-        }
-
-        return sourcePath != null;
-    }
-
-    static void PrintUsage()
-    {
-        Console.WriteLine("Usage: SubmissionsExtractorConsole <export.json|export.json.gz> [--all] [--whatif] [--submissions-dir <dir>]");
-        Console.WriteLine("The export path is the first argument that does not start with '-'.");
-        Console.WriteLine("Pass application flags after -- when using dotnet run.");
-    }
-
     static string? FindRepoRoot(string start)
     {
         var dir = new DirectoryInfo(start);
@@ -171,3 +165,4 @@ class Program
         return path.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
     }
 }
+
