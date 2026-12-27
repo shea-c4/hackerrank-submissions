@@ -13,6 +13,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PalindromeIndex", "Submissi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RansomNote", "Submissions\RansomNote\RansomNote.csproj", "{EDF0099F-E689-4BEF-9515-F2986C527206}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{07C2787E-EAC7-C090-1BA3-A61EC2A24D84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SubmissionsExtractorConsole", "tools\SubmissionsExtractorConsole\SubmissionsExtractorConsole.csproj", "{AE405665-F171-4FFE-B7DF-95A98FDE2794}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -71,6 +75,18 @@ Global
 		{EDF0099F-E689-4BEF-9515-F2986C527206}.Release|x64.Build.0 = Release|Any CPU
 		{EDF0099F-E689-4BEF-9515-F2986C527206}.Release|x86.ActiveCfg = Release|Any CPU
 		{EDF0099F-E689-4BEF-9515-F2986C527206}.Release|x86.Build.0 = Release|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Debug|x64.Build.0 = Debug|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Debug|x86.Build.0 = Debug|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Release|x64.ActiveCfg = Release|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Release|x64.Build.0 = Release|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Release|x86.ActiveCfg = Release|Any CPU
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -79,5 +95,6 @@ Global
 		{0DAE61A4-F74D-4DC0-B5CB-427E8D541EC7} = {D9B07C85-5C5A-C849-8AB1-149737F84F41}
 		{8E47D666-00AC-4413-9AC7-7EA75F56FABB} = {D9B07C85-5C5A-C849-8AB1-149737F84F41}
 		{EDF0099F-E689-4BEF-9515-F2986C527206} = {D9B07C85-5C5A-C849-8AB1-149737F84F41}
+		{AE405665-F171-4FFE-B7DF-95A98FDE2794} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 	EndGlobalSection
 EndGlobal
